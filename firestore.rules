@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Common helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'emiralandi@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Organizations
+    match /organizations/{orgId} {
+      allow get: if isValidId(orgId);
+      allow list: if true;
+      allow create, update: if isSignedIn() && isValidId(orgId);
+      allow delete: if isAdmin() && isValidId(orgId);
+    }
+
+    // Users
+    match /users/{userId} {
+      allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin()) && isValidId(userId);
+      allow list: if isSignedIn();
+      allow write: if isSignedIn() && (request.auth.uid == userId || isAdmin()) && isValidId(userId);
+    }
+
+    // Admins
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId);
+      allow list: if isSignedIn();
+      allow write: if isAdmin() && isValidId(adminId);
+    }
+
+    // Artists
+    match /artists/{artistId} {
+      allow get: if isValidId(artistId);
+      allow list: if true;
+      allow write: if isSignedIn() && isValidId(artistId);
+    }
+
+    // Genres
+    match /genres/{genreId} {
+      allow get: if isValidId(genreId);
+      allow list: if true;
+      allow write: if isSignedIn() && isValidId(genreId);
+    }
+
+    // Channels
+    match /channels/{channelId} {
+      allow get: if isValidId(channelId);
+      allow list: if true;
+      allow write: if isSignedIn() && isValidId(channelId);
+    }
+
+    // Songs
+    match /songs/{songId} {
+      allow get: if isValidId(songId);
+      allow list: if true;
+      allow write: if isSignedIn() && isValidId(songId);
+    }
+
+    // Albums
+    match /albums/{albumId} {
+      allow get: if isValidId(albumId);
+      allow list: if true;
+      allow write: if isSignedIn() && isValidId(albumId);
+    }
+
+    // Distributions
+    match /distributions/{distId} {
+      allow get: if isValidId(distId);
+      allow list: if true;
+      allow write: if isSignedIn() && isValidId(distId);
+    }
+
+    // Integrations
+    match /integrations/{integrationId} {
+      allow get: if isValidId(integrationId);
+      allow list: if true;
+      allow write: if isSignedIn() && isValidId(integrationId);
+    }
+
+    // Automation Jobs
+    match /automationJobs/{jobId} {
+      allow get: if isValidId(jobId);
+      allow list: if true;
+      allow write: if isSignedIn() && isValidId(jobId);
+    }
+
+    // Audit Logs
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId);
+      allow list: if true;
+      allow create: if isSignedIn() && isValidId(logId);
+      allow update, delete: if false; // Audit logs are immutable
+    }
+
+    // Test connection document
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MUSIC OS — AI Music Label Management & Business Intelligence Platform</title>
+    <meta name="description" content="Next-generation operating system for automated music label operations, multi-artist catalog management, song production tracking, album building, Google Drive & n8n automation, and AI performance intelligence." />
+    <meta property="og:title" content="MUSIC OS — AI Music Label Management & Business Intelligence Platform" />
+    <meta property="og:description" content="Next-generation operating system for automated music label operations, multi-artist catalog management, song production tracking, album building, Google Drive & n8n automation, and AI performance intelligence." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Compatibility guard for browser extensions attempting to assign to window.fetch
+      try {
+        const _origFetch = window.fetch ? window.fetch.bind(window) : undefined;
+        let _customFetch = _origFetch;
+        Object.defineProperty(window, 'fetch', {
+          get() {
+            return _customFetch;
+          },
+          set(val) {
+            _customFetch = val;
+          },
+          configurable: true,
+          enumerable: true,
+        });
+      } catch (err) {
+        // Fallback gracefully
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,8 @@
+{
+  "name": "MUSIC OS — AI Music Label Management & Business Intelligence Platform",
+  "description": "Next-generation operating system for automated music label operations, multi-artist catalog management, song production tracking, album building, Google Drive & n8n automation, and AI performance intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

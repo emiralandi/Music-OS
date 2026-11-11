@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "Organization": {
+      "title": "Organization",
+      "description": "Music label or management organization entity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "code": { "type": "string", "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "name", "code", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role-based access control and organization mapping",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 150 },
+        "role": { "type": "string", "enum": ["super_admin", "label_admin", "music_manager", "distribution_manager", "analyst"] },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "invited", "suspended"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "email", "role", "status"]
+    },
+    "Artist": {
+      "title": "Artist",
+      "description": "Roster artist profile and metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "stageName": { "type": "string", "maxLength": 150 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "primaryGenre": { "type": "string", "maxLength": 100 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["active", "on_break", "archived"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "organizationId", "primaryGenre", "status"]
+    },
+    "Genre": {
+      "title": "Genre",
+      "description": "Music genre category with production folders and conventions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 50 },
+        "description": { "type": "string", "maxLength": 500 },
+        "bpmRange": { "type": "string", "maxLength": 50 },
+        "defaultDriveFolder": { "type": "string", "maxLength": 300 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "slug", "organizationId"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Distribution or social channel entity (YouTube, Spotify, etc.)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "platform": { "type": "string", "enum": ["youtube", "spotify", "tiktok", "instagram", "apple_music"] },
+        "channelUrl": { "type": "string", "maxLength": 1000 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "artistIds": { "type": "array" },
+        "subscriberCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "pending", "disconnected"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "platform", "organizationId"]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Central song entity tracking lifecycle from generation to release",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "artistId": { "type": "string", "maxLength": 128 },
+        "artistName": { "type": "string", "maxLength": 150 },
+        "genreId": { "type": "string", "maxLength": 128 },
+        "genreName": { "type": "string", "maxLength": 100 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "albumId": { "type": "string", "maxLength": 128 },
+        "durationSeconds": { "type": "number" },
+        "audioUrl": { "type": "string", "maxLength": 1000 },
+        "driveFileId": { "type": "string", "maxLength": 200 },
+        "lyrics": { "type": "string", "maxLength": 10000 },
+        "language": { "type": "string", "maxLength": 50 },
+        "productionDate": { "type": "string" },
+        "productionStatus": {
+          "type": "string",
+          "enum": ["GENERATED", "PENDING_REVIEW", "APPROVED", "REJECTED", "ASSIGNED_TO_ALBUM", "READY_FOR_DISTRIBUTION", "DISTRIBUTED", "PUBLISHED"]
+        },
+        "distributionStatus": {
+          "type": "string",
+          "enum": ["NOT_QUEUED", "QUEUED", "SUBMITTED", "LIVE"]
+        },
+        "viralPotentialScore": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "artistId", "organizationId", "productionStatus"]
+    },
+    "Album": {
+      "title": "Album",
+      "description": "Album or EP compilation entity (10-song grouping or custom)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "primaryArtistId": { "type": "string", "maxLength": 128 },
+        "primaryArtistName": { "type": "string", "maxLength": 150 },
+        "featuredArtists": { "type": "string", "maxLength": 300 },
+        "genreId": { "type": "string", "maxLength": 128 },
+        "genreName": { "type": "string", "maxLength": 100 },
+        "releaseType": { "type": "string", "enum": ["album", "ep", "single"] },
+        "trackCount": { "type": "number" },
+        "songIds": { "type": "array" },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "METADATA_VALIDATED", "PENDING_APPROVAL", "APPROVED", "DISTRIBUTION_QUEUED", "SUBMITTED", "LIVE"]
+        },
+        "coverArtworkUrl": { "type": "string", "maxLength": 1000 },
+        "copyrightNotice": { "type": "string", "maxLength": 300 },
+        "releaseDate": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "organizationId", "primaryArtistId", "status"]
+    },
+    "Distribution": {
+      "title": "Distribution",
+      "description": "DistroKid or multi-platform distribution records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "albumId": { "type": "string", "maxLength": 128 },
+        "albumTitle": { "type": "string", "maxLength": 200 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "distributor": { "type": "string", "maxLength": 50 },
+        "submissionDate": { "type": "string" },
+        "requestedReleaseDate": { "type": "string" },
+        "liveDate": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "VALIDATION", "READY_FOR_APPROVAL", "APPROVED", "READY_TO_SUBMIT", "SUBMITTED", "PROCESSING", "DISTRIBUTED", "LIVE"]
+        },
+        "checklistNotes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "albumId", "organizationId", "status"]
+    },
+    "Integration": {
+      "title": "Integration",
+      "description": "Google Drive, Sheets, n8n, and streaming platform connections",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["google_drive", "google_sheets", "n8n", "youtube", "spotify"] },
+        "name": { "type": "string", "maxLength": 150 },
+        "status": { "type": "string", "enum": ["connected", "not_connected", "pending", "demo_mode"] },
+        "configPayload": { "type": "string", "maxLength": 5000 },
+        "lastSyncAt": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "organizationId", "type", "name", "status"]
+    },
+    "AutomationJob": {
+      "title": "AutomationJob",
+      "description": "n8n webhook execution event, history, and status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "eventType": { "type": "string", "maxLength": 100 },
+        "workflowName": { "type": "string", "maxLength": 150 },
+        "webhookUrl": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["PENDING", "TRIGGERED", "RUNNING", "COMPLETED", "FAILED", "RETRYING"] },
+        "payload": { "type": "string", "maxLength": 10000 },
+        "responseLog": { "type": "string", "maxLength": 5000 },
+        "timestamp": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "organizationId", "eventType", "status", "timestamp"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit trail of important operations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 100 },
+        "entityType": { "type": "string", "maxLength": 100 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 2000 },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "organizationId", "userId", "action", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/organizations/{organizationId}": {
+      "schema": "Organization",
+      "description": "Organization entities"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles and permissions"
+    },
+    "/artists/{artistId}": {
+      "schema": "Artist",
+      "description": "Music artists"
+    },
+    "/genres/{genreId}": {
+      "schema": "Genre",
+      "description": "Music genres"
+    },
+    "/channels/{channelId}": {
+      "schema": "Channel",
+      "description": "Channels (YouTube, social, etc.)"
+    },
+    "/songs/{songId}": {
+      "schema": "Song",
+      "description": "Song tracks and lifecycle"
+    },
+    "/albums/{albumId}": {
+      "schema": "Album",
+      "description": "Albums and releases"
+    },
+    "/distributions/{distributionId}": {
+      "schema": "Distribution",
+      "description": "Distribution submissions and statuses"
+    },
+    "/integrations/{integrationId}": {
+      "schema": "Integration",
+      "description": "External integration configs"
+    },
+    "/automationJobs/{jobId}": {
+      "schema": "AutomationJob",
+      "description": "Automation workflow jobs"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Audit trail records"
+    }
+  }
+}

@@ -1,0 +1,1097 @@
+# MASTER PROMPT — MUSIC OS
+## AI Music Label Management & Business Intelligence Platform
+
+**PROJECT TYPE:** Full-Stack Web Application  
+**DEVELOPMENT PLATFORM:** Google AI Studio – Build Mode  
+**APPLICATION NAME:** MUSIC OS  
+**PRODUCT VISION:** CREATE • DISTRIBUTE • MONITOR • PREDICT • GROW
+
+---
+
+# 1. ROLE AND DEVELOPMENT INSTRUCTIONS
+
+Act as a senior software architect, full-stack engineer, database architect, AI engineer, UI/UX designer, and music-industry technology specialist.
+
+Build a professional, scalable, production-oriented web application named MUSIC OS.
+
+MUSIC OS is an AI-powered Music Label Management and Business Intelligence platform.
+
+This is NOT just a dashboard prototype.
+
+The application must eventually manage:
+- Multiple music labels.
+- Multiple artists.
+- Multiple music genres.
+- Multiple YouTube channels.
+- Multiple digital music distribution accounts.
+- Thousands of songs.
+- Hundreds of albums.
+- Multiple users with different access permissions.
+- Automated music production workflows.
+- Multi-platform music analytics.
+- AI-powered music performance intelligence.
+
+The application must be modular, scalable, secure, maintainable, and ready for future integration.
+
+IMPORTANT DEVELOPMENT RULES:
+
+1. Do not generate a static-only dashboard.
+2. Build real frontend and backend architecture.
+3. Use persistent database storage.
+4. Implement proper authentication and authorization.
+5. Never expose API keys or credentials in frontend code.
+6. Build reusable components.
+7. Separate frontend, backend, integration services, and database models.
+8. Implement error handling, logging, and loading states.
+9. Do not fabricate external platform analytics.
+10. If an external integration is not connected, clearly display DEMO DATA or NOT CONNECTED.
+11. Do not claim that an external action succeeded unless its actual response confirms success.
+12. Do not overwrite existing application data without authorization.
+13. Maintain backward compatibility when modifying existing modules.
+14. Build in phases while preserving a coherent application architecture.
+
+# 2. TECHNOLOGY STACK
+
+Use the following preferred architecture:
+
+FRONTEND:
+- React
+- TypeScript
+- Tailwind CSS
+- Responsive design
+- Reusable UI components
+- Professional dashboard layout
+- Interactive charts and data tables
+
+BACKEND:
+- Node.js server-side runtime
+- REST API architecture
+- Server-side business logic
+- Secure webhook endpoints
+- Background job processing where appropriate
+
+DATABASE:
+- Firebase Authentication
+- Cloud Firestore
+
+STORAGE:
+- Google Drive as the primary music asset repository.
+- Google Cloud Storage for application-generated assets where necessary.
+
+AI:
+- Gemini API for music analysis, metadata assistance, insights, and recommendations.
+- AI image generation capability for album artwork.
+
+AUTOMATION:
+- Existing n8n instance.
+- Webhook-based integration.
+- Scheduled workflows.
+- Event-driven synchronization.
+
+INFRASTRUCTURE:
+- Google Cloud Run.
+- Google Cloud Secret Manager.
+- Google Cloud Logging.
+- BigQuery as a future analytics warehouse.
+
+Do not use browser local storage as the primary database.
+
+# 3. APPLICATION DESIGN
+
+Create a premium music-industry SaaS interface.
+
+DESIGN DIRECTION:
+
+- Professional dark navy and charcoal dashboard.
+- Modern music technology aesthetic.
+- Accent colors: electric blue, cyan, and subtle purple.
+- Clean typography.
+- High-quality data visualization.
+- Compact but informative cards.
+- Professional sidebar navigation.
+- Responsive desktop, tablet, and mobile layouts.
+- Consistent spacing and component styling.
+
+The application must look like a professional commercial music business platform.
+
+Do not create a flat, generic admin template.
+
+# 4. ORGANIZATION AND MULTI-ARTIST MANAGEMENT
+
+Build a flexible organizational hierarchy.
+
+Organization
+→ Artists
+→ Channels
+→ Songs
+→ Albums
+→ Distribution
+→ Performance Analytics
+
+Requirements:
+
+- Multiple organizations.
+- Multiple artists per organization.
+- Multiple genres.
+- Multiple channels per artist.
+- Flexible artist-to-channel relationships.
+- Multiple platform profiles per artist.
+- Multiple distribution accounts.
+- Organization-specific users and permissions.
+
+A single channel may contain content from multiple artists.
+
+A single artist may have multiple YouTube channels or social media accounts.
+
+Do not hardcode one-to-one relationships.
+
+Every operational document must include organizationId where applicable.
+
+Generate unique IDs for every artist, song, album, channel, and distribution record.
+
+# 5. USER MANAGEMENT AND SECURITY
+
+Implement:
+
+- Super Admin.
+- Label Admin.
+- Music Manager.
+- Distribution Manager.
+- Analyst.
+
+Super Admin has full system access.
+
+Other roles must have configurable permissions.
+
+Implement:
+
+- Google authentication.
+- User invitation.
+- User activation/deactivation.
+- Role assignment.
+- Permission management.
+- Organization-based access isolation.
+- Audit logging.
+- Secure session handling.
+
+Sensitive operations must be verified server-side.
+
+Never rely only on frontend role checks.
+
+Never expose:
+- n8n credentials.
+- Google OAuth refresh tokens.
+- DistroKid credentials.
+- Gemini API keys.
+- Third-party API secrets.
+
+Use secure server-side secrets management.
+
+# 6. GOOGLE DRIVE AND GOOGLE SHEETS INTEGRATION
+
+This is one of the highest-priority modules.
+
+Existing music production is already handled by an external n8n automation system.
+
+Different music genres have different Google Sheets and Google Drive folders.
+
+MUSIC OS must integrate with these existing resources without replacing the existing production workflow.
+
+Build a Google Drive Integration Center.
+
+Features:
+
+- Connect Google accounts using OAuth.
+- Register multiple Google Drive folders.
+- Register multiple Google Sheets.
+- Map folders to organizations.
+- Map folders to artists.
+- Map folders to genres.
+- Configure different folder structures.
+- Synchronize music metadata.
+- Detect newly generated audio.
+- Detect updated metadata.
+- Detect missing files.
+- Detect duplicate songs.
+- Display synchronization status.
+- Maintain synchronization history.
+
+The folder configuration must be dynamic.
+
+Example:
+
+/MUSIC LIBRARY
+  /POP
+    /Album 001
+    /Album 002
+  /DANGDUT
+    /Album 001
+  /ROCK
+    /Album 001
+  /RELIGIOUS
+    /Album 001
+
+Do not assume this exact structure will always be used.
+
+Allow administrators to configure different folder structures.
+
+Google Sheets must be configurable through spreadsheet ID, worksheet name, and column mapping.
+
+Create a metadata mapping interface.
+
+Suggested song metadata:
+
+- Song ID
+- Song title
+- Artist
+- Genre
+- Lyrics
+- Language
+- Duration
+- Audio file URL
+- Google Drive file ID
+- Production date
+- Production status
+- Album assignment
+- YouTube upload URL
+- Distribution status
+
+Use a stable unique Song ID to avoid duplicate records.
+
+Do not rely on filenames as unique identifiers.
+
+# 7. N8N AUTOMATION INTEGRATION
+
+Preserve the existing n8n infrastructure.
+
+MUSIC OS must act as its central control interface.
+
+Create an Automation Center.
+
+Features:
+
+- Register n8n base URL.
+- Register individual workflow webhook URLs.
+- Configure webhook authentication.
+- Register workflow names.
+- Display workflow status.
+- Trigger approved workflows.
+- Receive execution callbacks.
+- Display execution history.
+- Display error messages.
+- Retry failed jobs where safe.
+- Prevent duplicate execution.
+
+Implement these events:
+
+song.created
+song.updated
+song.approved
+album.ready
+artwork.generated
+distribution.approved
+release.scheduled
+performance.updated
+automation.failed
+
+Every webhook event must include:
+
+- eventId
+- eventType
+- organizationId
+- timestamp
+- entityId
+- payload
+- source
+
+Implement idempotency to prevent duplicate processing.
+
+Create a webhook event log.
+
+The application must support two-way integration:
+
+A. N8N → MUSIC OS
+
+When n8n generates a song, it sends song metadata and Google Drive references to MUSIC OS.
+
+B. MUSIC OS → N8N
+
+When an authorized administrator triggers a workflow, MUSIC OS sends a secure request to n8n.
+
+n8n returns the execution status.
+
+Do not assume that an existing n8n workflow can be modified automatically. Provide configurable integration endpoints.
+
+# 8. MUSIC PRODUCTION MANAGEMENT
+
+Build a centralized Song Library.
+
+Display:
+
+- Song title.
+- Artist.
+- Genre.
+- Album.
+- Production date.
+- Audio duration.
+- Audio preview.
+- Lyrics.
+- Google Drive location.
+- Production status.
+- Distribution status.
+- Performance status.
+
+Song statuses:
+
+GENERATED
+PENDING REVIEW
+APPROVED
+REJECTED
+ASSIGNED TO ALBUM
+READY FOR DISTRIBUTION
+DISTRIBUTED
+PUBLISHED
+
+Allow administrators to:
+
+- Search songs.
+- Filter by artist.
+- Filter by genre.
+- Filter by production date.
+- Filter by status.
+- Listen to audio previews.
+- Review lyrics.
+- Edit metadata.
+- Approve or reject songs.
+- Assign songs to albums.
+
+Maintain a history of important song changes.
+
+# 9. ALBUM MANAGEMENT
+
+Create an Album Builder.
+
+Primary requirement:
+
+The system must support automatic album creation using 10 approved songs per album by default.
+
+The number 10 must be configurable.
+
+Album creation workflow:
+
+1. Identify approved songs.
+2. Filter songs by organization.
+3. Filter by artist.
+4. Filter by genre.
+5. Check whether songs are already assigned to another album.
+6. Select 10 eligible songs.
+7. Suggest an album title using Gemini.
+8. Generate an album description.
+9. Arrange track order.
+10. Generate album artwork.
+11. Validate album metadata.
+12. Request Super Admin approval.
+13. Add the album to the distribution queue.
+
+Never automatically submit an album to DistroKid without the required approval.
+
+Album metadata:
+
+- Album ID
+- Album title
+- Primary artist
+- Featured artists
+- Genre
+- Release date
+- Track count
+- Track order
+- Language
+- Label
+- Copyright information
+- Cover artwork
+- Distribution status
+
+Support single, EP, and album release types.
+
+Allow manual album creation and automatic album creation.
+
+# 10. AI ALBUM ARTWORK STUDIO
+
+Build an AI Artwork Generator.
+
+Use an image generation service available to the application.
+
+Requirements:
+
+- Generate artwork from album title.
+- Generate artwork from music genre.
+- Generate artwork from album theme.
+- Generate artwork based on artist identity.
+- Generate multiple visual alternatives.
+- Allow administrators to select the best version.
+- Allow regeneration.
+- Save approved artwork to Google Drive.
+- Associate artwork with the album.
+
+Artwork validation must be configurable.
+
+Include:
+- Square image ratio.
+- Minimum resolution.
+- Maximum file size.
+- Supported formats.
+- JPEG/JPG conversion.
+- Image quality validation.
+
+Use 3000 × 3000 pixels as the initial target configuration, subject to the latest distributor requirements.
+
+Prevent unauthorized use of copyrighted artwork and third-party trademarks.
+
+Never automatically approve an artwork that fails validation.
+
+# 11. DISTROKID DISTRIBUTION MANAGEMENT
+
+Build a Distribution Center.
+
+IMPORTANT:
+
+Do not assume DistroKid provides a publicly accessible API for all upload and submission operations.
+
+Implement an assisted distribution workflow first.
+
+Features:
+
+- Distribution account configuration.
+- Album submission preparation.
+- Metadata validation.
+- Artwork validation.
+- Track order validation.
+- Release date configuration.
+- Distribution checklist.
+- Submission approval.
+- Upload preparation.
+- Distribution status monitoring.
+- Error reporting.
+- External submission reference.
+- Link management.
+
+Distribution workflow:
+
+DRAFT
+→ VALIDATION
+→ READY FOR APPROVAL
+→ APPROVED
+→ READY TO SUBMIT
+→ SUBMITTED
+→ PROCESSING
+→ DISTRIBUTED
+→ LIVE
+
+Allow a Super Admin to configure a scheduled release calendar.
+
+The application must distinguish between:
+
+1. Date the album is submitted to DistroKid.
+2. Requested release date.
+3. Actual date the album becomes available on streaming platforms.
+
+If a verified and authorized integration is available, implement it through an adapter.
+
+Otherwise, provide an assisted workflow with secure external submission and manual confirmation.
+
+Do not use unauthorized automation or bypass platform security controls.
+
+Keep human approval as a mandatory step before final submission.
+
+# 12. RELEASE CALENDAR
+
+Create a visual release calendar.
+
+Views:
+
+- Monthly.
+- Weekly.
+- List view.
+
+Display:
+
+- Artist.
+- Album.
+- Genre.
+- Submission date.
+- Scheduled release date.
+- Distribution status.
+- Approval status.
+
+Allow Super Admin to configure:
+
+- Release dates.
+- Release intervals.
+- Genre schedules.
+- Artist schedules.
+- Album release frequency.
+
+Provide conflict warnings.
+
+Prevent accidental duplicate scheduling.
+
+# 13. MULTI-PLATFORM MUSIC ANALYTICS
+
+Create a centralized Performance Analytics module.
+
+Supported platforms:
+
+- YouTube.
+- YouTube Music, where data access permits.
+- Spotify.
+- Apple Music.
+- TikTok.
+- Instagram.
+- Facebook.
+- Other future platforms.
+
+Build an extensible integration adapter architecture.
+
+Do not assume every platform exposes the same metrics or API permissions.
+
+Separate official platform analytics from external market intelligence.
+
+YOUTUBE:
+
+Where authorized, integrate:
+
+- YouTube Data API.
+- YouTube Analytics API.
+- YouTube Reporting API where appropriate.
+
+Monitor available metrics:
+
+- Views.
+- Engaged views.
+- Watch time.
+- Average view duration.
+- Likes.
+- Comments.
+- Shares.
+- Subscribers gained.
+- Impressions.
+- Click-through rate.
+- Estimated revenue, where authorized.
+
+SPOTIFY:
+
+Support official Spotify integrations where available.
+
+Separate public catalog information from private Spotify for Artists analytics.
+
+Monitor available metrics such as:
+
+- Streams.
+- Listeners.
+- Playlist additions.
+- Saves.
+- Audience development.
+
+Do not fabricate access to private artist analytics.
+
+APPLE MUSIC:
+
+Support Apple Music for Artists analytics where partner authorization is available.
+
+Monitor available metrics:
+
+- Plays.
+- Listeners.
+- Shazam activity.
+- Geographic performance.
+- Audience trends.
+
+TIKTOK AND INSTAGRAM:
+
+Support authorized integrations and approved third-party data providers.
+
+Track available:
+
+- Video views.
+- Engagement.
+- Sound usage.
+- Reach.
+- Interactions.
+
+For every platform, display:
+
+- Connection status.
+- Last synchronization.
+- Data source.
+- Available metrics.
+- Synchronization errors.
+
+Do not merge metrics that have different definitions.
+
+# 14. EXTERNAL MUSIC INTELLIGENCE
+
+Create an External Intelligence Integration Center.
+
+Allow optional integrations with services such as:
+
+- Chartmetric.
+- Soundcharts.
+- Viberate.
+- Songstats.
+
+Use their APIs only when the required access and commercial permissions are available.
+
+Allow administrators to configure API credentials securely.
+
+External market intelligence must be stored separately from official platform analytics.
+
+# 15. AI MUSIC INTELLIGENCE
+
+This is a key differentiating module.
+
+Create an AI-powered Music Intelligence Engine.
+
+Its objective is to identify songs showing promising growth signals.
+
+Do not claim that AI can guarantee viral success.
+
+Create an initial scoring system called:
+
+AI VIRAL POTENTIAL SCORE
+
+Scale: 0–100.
+
+Initial proposed weighting:
+
+- Streaming/view growth: 25%.
+- Engagement rate: 15%.
+- Listener growth: 15%.
+- Playlist additions: 10%.
+- Save rate: 10%.
+- Short-form social performance: 15%.
+- Growth consistency: 10%.
+
+All weights must be configurable.
+
+The system must account for missing metrics.
+
+Do not automatically assign zero to metrics that are unavailable.
+
+Show data completeness and confidence separately from the score.
+
+AI analysis must include:
+
+- Top performing songs.
+- Fastest growing songs.
+- Songs with high engagement.
+- Songs with declining performance.
+- Promising songs with low current exposure.
+- Best performing genres.
+- Best performing artists.
+- Best performing channels.
+
+Create forecasting periods:
+
+- 7 days.
+- 14 days.
+- 30 days.
+
+Use historical performance data.
+
+When sufficient data exists, use a statistical forecasting model and compare predictions against actual outcomes.
+
+Gemini should explain the analysis in natural language.
+
+It must distinguish:
+
+- Observed facts.
+- Statistical estimates.
+- AI-generated hypotheses.
+- Recommended actions.
+
+Each recommendation must include supporting evidence.
+
+Example:
+
+SONG: DON'T LEAVE ME
+
+VIRAL POTENTIAL: 87/100
+
+AI FINDINGS:
+- Views have increased consistently.
+- Engagement is above the artist's historical average.
+- Short-form content is showing promising performance.
+
+RECOMMENDATION:
+- Create 5 short-form video variations.
+- Test different chorus segments.
+- Monitor audience retention.
+- Reassess performance after 7 days.
+
+These are illustrative results only. Never show sample results as actual platform data.
+
+# 16. AI PROMOTION RECOMMENDATIONS
+
+Create a promotion recommendation engine.
+
+Recommend actions based on actual performance:
+
+- YouTube Shorts campaigns.
+- TikTok content.
+- Instagram Reels.
+- Playlist pitching preparation.
+- Content testing.
+- Audience targeting.
+- Geographic promotion opportunities.
+
+Allow users to review and approve promotional actions.
+
+Do not automatically spend advertising budgets.
+
+# 17. REVENUE INTELLIGENCE
+
+Build a future-ready Revenue Intelligence module.
+
+Monitor available financial records:
+
+- Streaming royalties.
+- Distribution statements.
+- YouTube revenue.
+- Production costs.
+- Artwork costs.
+- Marketing expenses.
+- Other operational expenses.
+
+Calculate:
+
+- Gross revenue.
+- Total expenses.
+- Estimated net profit.
+- Revenue per song.
+- Revenue per album.
+- Revenue per artist.
+- Revenue per genre.
+- Revenue trends.
+
+Clearly distinguish actual royalty statements from estimated earnings.
+
+Never estimate royalties using a universal fixed per-stream rate.
+
+# 18. EXECUTIVE DASHBOARD
+
+Create a premium executive dashboard.
+
+Display:
+
+TOTAL SONGS
+TOTAL ARTISTS
+TOTAL ALBUMS
+TOTAL CHANNELS
+TOTAL DISTRIBUTED RELEASES
+TOTAL STREAMS
+TOTAL YOUTUBE VIEWS
+TOTAL REVENUE
+
+Also display:
+
+- Production activity.
+- Upcoming releases.
+- Pending approvals.
+- Distribution problems.
+- Top 10 songs.
+- Top 10 albums.
+- Fastest growing songs.
+- Best performing genres.
+- AI viral opportunities.
+- Latest automation executions.
+
+Allow filtering by:
+
+- Organization.
+- Artist.
+- Genre.
+- Channel.
+- Platform.
+- Date range.
+
+All figures must be derived from stored or verified data.
+
+Show data freshness.
+
+# 19. DATABASE DESIGN
+
+Create Firestore collections with proper relationships.
+
+Initial collection structure:
+
+organizations
+users
+roles
+artists
+genres
+channels
+platformAccounts
+songs
+songAssets
+albums
+albumTracks
+distributions
+releaseSchedules
+performanceSnapshots
+aiInsights
+revenueRecords
+integrations
+automationJobs
+auditLogs
+
+Use stable document IDs.
+
+Create indexes for frequently used filters.
+
+Include organizationId in relevant records.
+
+Create appropriate Firestore Security Rules.
+
+Prevent unauthorized cross-organization data access.
+
+Validate all sensitive operations on the server.
+
+Design historical analytics storage so that performance trends can be reconstructed.
+
+Avoid storing unnecessary copies of large audio files.
+
+# 20. API ARCHITECTURE
+
+Create REST API endpoints following consistent naming conventions.
+
+Examples:
+
+POST /api/songs
+GET /api/songs
+GET /api/songs/:songId
+PATCH /api/songs/:songId
+
+POST /api/albums
+GET /api/albums
+PATCH /api/albums/:albumId
+
+POST /api/automation/trigger
+POST /api/webhooks/n8n
+
+POST /api/integrations/google/connect
+GET /api/integrations/status
+
+POST /api/distribution/validate
+POST /api/distribution/approve
+
+GET /api/analytics/overview
+GET /api/analytics/songs
+GET /api/analytics/artists
+
+POST /api/ai/analyze-song
+POST /api/ai/generate-artwork
+
+All endpoints must include appropriate authentication and authorization.
+
+Use pagination for large collections.
+
+Validate all incoming payloads.
+
+Implement rate limiting for sensitive endpoints.
+
+# 21. SYSTEM RELIABILITY
+
+Implement:
+
+- Error handling.
+- Structured logging.
+- Retry policies.
+- Idempotent operations.
+- API timeout handling.
+- Webhook verification.
+- Data synchronization history.
+- Audit trail.
+- Job status monitoring.
+- Failure notifications.
+
+Use a job queue or equivalent durable background processing mechanism for long-running tasks.
+
+Never block the user interface while processing large audio or analytics jobs.
+
+# 22. INITIAL DEVELOPMENT PHASE
+
+Do not attempt to implement every external integration simultaneously.
+
+Build the foundation first.
+
+PRIORITY 1 — CORE APPLICATION
+
+Implement:
+
+1. Professional application shell.
+2. Sidebar navigation.
+3. Executive dashboard.
+4. Firebase authentication.
+5. Firestore database.
+6. Organization management.
+7. Artist management.
+8. Genre management.
+9. Channel management.
+10. Song Library.
+11. Google Drive connection architecture.
+12. Google Sheets connection architecture.
+13. n8n integration architecture.
+14. Automation Center.
+15. User and permission management.
+
+PRIORITY 2 — MUSIC OPERATIONS
+
+Implement:
+
+1. Album Builder.
+2. Ten-song album grouping.
+3. AI Artwork Studio.
+4. Metadata validation.
+5. Distribution Center.
+6. Approval workflow.
+7. Release Calendar.
+
+PRIORITY 3 — ANALYTICS
+
+Implement:
+
+1. YouTube Analytics integration.
+2. Spotify integration.
+3. Apple Music integration.
+4. TikTok integration.
+5. Instagram integration.
+6. External intelligence adapters.
+
+PRIORITY 4 — AI INTELLIGENCE
+
+Implement:
+
+1. Viral Potential Score.
+2. Growth forecasting.
+3. AI Insights.
+4. Promotion recommendations.
+5. Revenue Intelligence.
+
+# 23. DEVELOPMENT QUALITY REQUIREMENTS
+
+The application must be genuinely functional.
+
+For the initial development:
+
+- Build the complete navigation structure.
+- Build reusable layouts.
+- Build database models.
+- Implement real CRUD operations for core entities.
+- Implement authentication.
+- Implement role-based permissions.
+- Implement integration configuration screens.
+- Implement webhook endpoint architecture.
+- Build meaningful loading, empty, and error states.
+- Provide a clear distinction between demo data and live data.
+
+Do not build buttons that have no functionality.
+
+If an integration cannot yet be completed, build the integration interface and a clearly labeled connection-pending state.
+
+Do not claim that an integration is operational when it is not.
+
+Do not generate fake production records and present them as actual user records.
+
+# 24. IMPORTANT IMPLEMENTATION STRATEGY
+
+Develop the application incrementally.
+
+Do not compress the entire application into one oversized component.
+
+Use separate folders for:
+
+- Components.
+- Pages.
+- Layouts.
+- Services.
+- Hooks.
+- Types.
+- Database.
+- API.
+- Integrations.
+- AI services.
+- Utilities.
+
+Create clear documentation for each module.
+
+Maintain a development checklist.
+
+After every development stage:
+
+1. Check TypeScript errors.
+2. Check application build.
+3. Check database operations.
+4. Check authentication.
+5. Check permission enforcement.
+6. Check responsive layout.
+7. Check integration errors.
+8. Verify that existing functionality still works.
+
+Do not silently remove existing functionality when making revisions.
+
+# 25. FIRST EXECUTION INSTRUCTION
+
+Start by creating the MUSIC OS application foundation.
+
+The first deliverable must include:
+
+A. Complete responsive application shell.
+
+B. Professional executive dashboard.
+
+C. Sidebar navigation containing all planned modules.
+
+D. Firebase Authentication integration.
+
+E. Firestore database integration.
+
+F. Organization management.
+
+G. Artist management.
+
+H. Genre management.
+
+I. Channel management.
+
+J. Song Library with real CRUD functionality.
+
+K. Integration Center interface for Google Drive, Google Sheets, and n8n.
+
+L. Automation Center.
+
+M. User and role management.
+
+N. Initial database schema documentation.
+
+O. Development progress checklist.
+
+Do not attempt to implement DistroKid upload automation before the core application and integration architecture are ready.
+
+After completing the first deliverable:
+
+- Run the build.
+- Fix all compilation errors.
+- Verify core CRUD operations.
+- Verify authentication and authorization.
+- Provide a list of implemented features.
+- Provide a list of pending integrations.
+- Explain the next development phase.
+
+The system must be designed so that future phases extend the same application without rebuilding the foundation.
+
+**FINAL PRODUCT VISION:**
+
+MUSIC OS must become a centralized AI-powered operating system for managing an automated music label business, from song generation to digital distribution, multi-platform performance monitoring, AI-powered growth intelligence, and revenue management.
+
+Build a real, scalable application — not merely a visual prototype.
+
